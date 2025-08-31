@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>بورتفوليو — اسمك الكامل</title>
+  <meta name="description" content="صفحة بورتفوليو بسيطة وعصرية للطلبة والمستقلين (Freelance)">
+  <style>
+    :root{
+      --bg:#0e1320; --panel:#141b2c; --text:#eaf0ff; --muted:#98a1b3; --primary:#5b8cff; --accent:#22c55e;
+      --ring:rgba(91,140,255,.35);
+    }
+    [data-theme="light"]{
+      --bg:#f6f8ff; --panel:#ffffff; --text:#0f172a; --muted:#6b7280; --primary:#3b82f6; --accent:#16a34a; --ring:rgba(59,130,246,.3);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cairo,Noto Kufi Arabic,sans-serif; background:var(--bg); color:var(--text);}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{width:min(1100px,92%); margin-inline:auto}
+
+    /* ====== Navbar ====== */
+    .nav{position:sticky; top:0; z-index:50; background:linear-gradient(180deg, rgba(10,14,23,.85), rgba(10,14,23,.55)); backdrop-filter:saturate(1.2) blur(10px);}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+    .brand .logo{width:36px; aspect-ratio:1; border-radius:10px; display:grid; place-items:center; background:linear-gradient(135deg,var(--primary),#7c3aed)}
+    .menu{display:flex; gap:14px; align-items:center}
+    .menu a{padding:10px 12px; border-radius:10px; color:var(--muted); font-weight:600}
+    .menu a.active, .menu a:hover{color:var(--text); background:rgba(91,140,255,.08)}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; background:var(--primary); color:#fff; font-weight:700; border:0; cursor:pointer}
+    .btn.ghost{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.12)}
+    .theme{border-radius:12px; padding:8px 10px; border:1px solid rgba(255,255,255,.12); background:transparent; color:var(--text)}
+
+    /* ====== Hero ====== */
+    .hero{padding:56px 0 28px;}
+    .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:28px}
+    .title{font-size:clamp(28px, 3.2vw, 44px); line-height:1.15; margin:0 0 10px}
+    .subtitle{color:var(--muted); font-size:clamp(15px, 1.6vw, 18px)}
+    .badges{display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 24px}
+    .badge{padding:8px 12px; background:rgba(91,140,255,.1); border:1px solid rgba(91,140,255,.25); color:#cfe0ff; border-radius:999px; font-weight:700; font-size:13px}
+    .card{background:var(--panel); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:18px; box-shadow:0 10px 20px rgba(0,0,0,.15)}
+    .hero-photo{aspect-ratio:1; border-radius:18px; overflow:hidden; border:1px dashed rgba(255,255,255,.15); display:grid; place-items:center; font-weight:700; color:var(--muted)}
+
+    .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px}
+
+    /* ====== Sections ====== */
+    section{padding:34px 0}
+    .section-title{font-size:22px; margin:0 0 14px}
+    .section-desc{color:var(--muted); margin:0 0 16px}
+
+    /* ====== About ====== */
+    .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    .list{display:grid; gap:10px}
+    .list li{display:flex; gap:10px; align-items:flex-start; background:var(--panel); border:1px solid rgba(255,255,255,.07); padding:12px; border-radius:14px}
+
+    /* ====== Skills ====== */
+    .skills{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    .skill{background:var(--panel); border:1px solid rgba(255,255,255,.07); padding:14px; border-radius:14px}
+    .skill h4{margin:0 0 10px}
+    .meter{height:10px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden;}
+    .meter > span{display:block; height:100%; background:linear-gradient(90deg,var(--primary),#06b6d4); width:0}
+
+    /* ====== Projects ====== */
+    .projects{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .project{position:relative; overflow:hidden}
+    .project img{border-radius:16px; border:1px solid rgba(255,255,255,.08)}
+    .project .meta{position:absolute; inset:auto 10px 10px 10px; background:rgba(10,14,23,.72); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:8px}
+    .tags{display:flex; gap:8px; flex-wrap:wrap}
+    .tag{font-size:12px; padding:4px 8px; border-radius:999px; background:rgba(255,255,255,.08); color:#dbe4ff}
+    .proj-actions{display:flex; gap:8px}
+    .link{padding:8px 10px; border-radius:10px; background:rgba(91,140,255,.12); border:1px solid rgba(91,140,255,.25)}
+
+    /* ====== Timeline ====== */
+    .timeline{display:grid; gap:14px}
+    .step{display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start}
+    .dot{width:12px; height:12px; border-radius:50%; background:var(--accent); margin-top:6px; box-shadow:0 0 0 6px var(--ring)}
+    .step .card{padding:12px}
+
+    /* ====== Contact ====== */
+    form{display:grid; gap:10px}
+    input, textarea{width:100%; padding:12px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.15); background:transparent; color:var(--text)}
+    input:focus, textarea:focus{outline:2px solid var(--ring); border-color:transparent}
+
+    /* ====== Footer ====== */
+    footer{padding:26px 0 40px; color:var(--muted)}
+    .social{display:flex; gap:10px}
+    .social a{display:grid; place-items:center; width:40px; height:40px; border-radius:12px; border:1px solid rgba(255,255,255,.12)}
+
+    /* ====== Utilities ====== */
+    .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    .muted{color:var(--muted)}
+    .hidden{display:none}
+    .pill{padding:6px 10px; border:1px solid rgba(255,255,255,.12); border-radius:999px}
+
+    /* ====== Responsive ====== */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      .about-grid, .skills{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr 1fr}
+      .menu{display:none}
+    }
+    @media (max-width: 560px){
+      .projects{grid-template-columns:1fr}
+      .cta{flex-direction:column}
+    }
+
+    /* ====== Print ====== */
+    @media print{
+      .nav, .cta .btn, .proj-actions, form, .social{display:none !important}
+      body{background:#fff; color:#000}
+      .card{border-color:#ddd; box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- ====== Navbar ====== -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="الصفحة الرئيسية">
+        <span class="logo" aria-hidden="true">💼</span>
+        <span>بورتفوليو</span>
+      </a>
+      <div class="menu" role="navigation" aria-label="القائمة">
+        <a href="#about">نبذة</a>
+        <a href="#skills">المهارات</a>
+        <a href="#projects">الأعمال</a>
+        <a href="#timeline">المسار</a>
+        <a href="#contact">تواصل</a>
+      </div>
+      <button class="theme" id="themeBtn" title="تبديل النمط">🌙</button>
+    </div>
+  </nav>
+
+  <!-- ====== Hero ====== -->
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="title">السلام عليكم، أنا <span style="color:var(--primary)">اسمك</span> — مطوّر واجهات ومهتم بالذكاء الاصطناعي</h1>
+        <p class="subtitle">أصمّم وأبني مواقع وتطبيقات ويب سريعة وعصرية. هذا القالب بسيط ويمكنك تعديله لعرض سيرتك الذاتية ومشاريعك بسهولة.</p>
+        <div class="badges">
+          <span class="badge">متاح للعمل الحر</span>
+          <span class="badge">طالب/ـة</span>
+          <span class="badge">Front‑End • Back‑End</span>
+        </div>
+        <div class="cta">
+          <a class="btn" href="#projects">شاهد أعمالي</a>
+          <a class="btn ghost" href="#contact">راسلني الآن</a>
+          <a class="btn ghost" href="#" download>تحميل السيرة الذاتية (PDF)</a>
+        </div>
+      </div>
+      <div class="card hero-photo">
+        <!-- استبدل بهذه صورة شخصية أو شعار -->
+        <span>ضع صورتك هنا 400×400</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== About ====== -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">نبذة عني</h2>
+      <p class="section-desc">اكتب نبذة مختصرة عنك: مجالك، هدفك، التقنيات التي تحبها، وما الذي تبحث عنه (تدريب، فرص حرة، عمل بدوام كامل…).</p>
+      <div class="about-grid">
+        <div class="card">
+          <h3 style="margin-top:0">معلومات سريعة</h3>
+          <ul class="list" style="list-style:none; padding:0; margin:12px 0 0">
+            <li>🎓 التخصص: علوم الحاسوب — سنة ثالثة</li>
+            <li>📍 المدينة: الدار البيضاء — المغرب</li>
+            <li>🗣️ اللغات: العربية، الفرنسية، الإنجليزية</li>
+            <li>💡 اهتمامات: واجهات المستخدم، DevOps، تعلم الآلة</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">ما الذي أقدّمه؟</h3>
+          <p class="muted">تصميم وتطوير مواقع سريعة الاستجابة، تحسين الأداء وSEO الأساسي، دمج واجهات برمجة التطبيقات، ونشر المشاريع على خوادم سحابية.</p>
+          <div class="pill" style="display:inline-flex; gap:8px; align-items:center; margin-top:8px">
+            <span>⏱️</span><span class="muted">تسلّم عادة خلال 3–7 أيام حسب المشروع</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Skills ====== -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">المهارات</h2>
+      <p class="section-desc">حدّث النسب أدناه حسب مستواك الحقيقي.</p>
+      <div class="skills">
+        <div class="skill">
+          <h4>HTML / CSS</h4>
+          <div class="meter" aria-label="إجادة HTML/CSS"><span style="width: 90%"></span></div>
+        </div>
+        <div class="skill">
+          <h4>JavaScript</h4>
+          <div class="meter"><span style="width: 80%"></span></div>
+        </div>
+        <div class="skill">
+          <h4>Python / Django</h4>
+          <div class="meter"><span style="width: 70%"></span></div>
+        </div>
+        <div class="skill">
+          <h4>Databases (SQL)</h4>
+          <div class="meter"><span style="width: 65%"></span></div>
+        </div>
+        <div class="skill">
+          <h4>Git & GitHub</h4>
+          <div class="meter"><span style="width: 75%"></span></div>
+        </div>
+        <div class="skill">
+          <h4>UI/UX Basics</h4>
+          <div class="meter"><span style="width: 60%"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Projects ====== -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">الأعمال والمشاريع</h2>
+      <p class="section-desc">أضف 3–6 مشاريع قوية مع وصف قصير وروابط للعرض المباشر والمصدر.</p>
+      <div class="projects">
+        <!-- مشروع 1 -->
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop" alt="لقطة شاشة لمشروع ويب" loading="lazy" />
+          <div class="meta">
+            <strong>منصّة دورات صغيرة</strong>
+            <span class="muted">واجهة React مع لوحة إدارة بسيطة وStripe Sandbox.</span>
+            <div class="tags">
+              <span class="tag">React</span><span class="tag">Node</span><span class="tag">Stripe</span>
+            </div>
+            <div class="proj-actions">
+              <a class="link" href="#" target="_blank" rel="noopener">🔗 عرض مباشر</a>
+              <a class="link" href="#" target="_blank" rel="noopener">💻 الكود</a>
+            </div>
+          </div>
+        </article>
+        <!-- مشروع 2 -->
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="لوحة تحكم" loading="lazy" />
+          <div class="meta">
+            <strong>لوحة تحكم المبيعات</strong>
+            <span class="muted">رسوم بيانية تفاعلية ورفع تقارير PDF.</span>
+            <div class="tags"><span class="tag">Django</span><span class="tag">PostgreSQL</span></div>
+            <div class="proj-actions">
+              <a class="link" href="#" target="_blank" rel="noopener">🔗 عرض مباشر</a>
+              <a class="link" href="#" target="_blank" rel="noopener">💻 الكود</a>
+            </div>
+          </div>
+        </article>
+        <!-- مشروع 3 -->
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" alt="تطبيق ملاحظات" loading="lazy" />
+          <div class="meta">
+            <strong>تطبيق ملاحظات</strong>
+            <span class="muted">PWA تعمل دون اتصال مع مزامنة عند الاتصال.</span>
+            <div class="tags"><span class="tag">Vue</span><span class="tag">IndexedDB</span></div>
+            <div class="proj-actions">
+              <a class="link" href="#" target="_blank" rel="noopener">🔗 عرض مباشر</a>
+              <a class="link" href="#" target="_blank" rel="noopener">💻 الكود</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Timeline ====== -->
+  <section id="timeline">
+    <div class="container">
+      <h2 class="section-title">التعليم والخبرة</h2>
+      <div class="timeline">
+        <div class="step">
+          <div class="dot" aria-hidden="true"></div>
+          <div class="card">
+            <strong>2023 — الآن</strong>
+            <p class="muted" style="margin:6px 0 0">طالب بعلوم الحاسوب — مشاريع أكاديمية وتطوعية مفتوحة المصدر.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="dot"></div>
+          <div class="card">
+            <strong>2022</strong>
+            <p class="muted" style="margin:6px 0 0">تدريب صيفي — مساعدة في تطوير لوحة إدارة داخلية.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Contact ====== -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">تواصل معي</h2>
+      <p class="section-desc">استخدم النموذج أو تواصل مباشرة عبر البريد أو الشبكات الاجتماعية.</p>
+      <div class="grid-2">
+        <form id="contactForm" class="card" onsubmit="sendMail(event)">
+          <input type="text" id="name" placeholder="الاسم الكامل" required>
+          <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+          <textarea id="message" rows="5" placeholder="رسالتك…" required></textarea>
+          <button class="btn" type="submit">إرسال</button>
+          <small class="muted">* هذا النموذج يفتح بريدك لإرسال رسالة (mailto).</small>
+        </form>
+        <div class="card">
+          <h3 style="margin-top:0">معلومات الاتصال</h3>
+          <p class="muted">📧 البريد: you@example.com<br>📱 الهاتف: +212 6 12 34 56 78</p>
+          <div class="social" style="margin-top:10px">
+            <a href="#" aria-label="GitHub" title="GitHub">🐙</a>
+            <a href="#" aria-label="LinkedIn" title="LinkedIn">💼</a>
+            <a href="#" aria-label="Twitter" title="Twitter/X">✖️</a>
+            <a href="#" aria-label="Behance" title="Behance">🅱️</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap">
+      <span class="muted">© <span id="year"></span> — اسمك الكامل</span>
+      <div style="display:flex; gap:8px; align-items:center">
+        <span class="muted">النمط:</span>
+        <button class="theme" id="themeBtn2">تبديل</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== تفعيل روابط القائمة النشطة أثناء التمرير
+    const sections = [...document.querySelectorAll('section, header.hero')];
+    const menuLinks = [...document.querySelectorAll('.menu a')];
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const id = e.target.id || 'top';
+          menuLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+id));
+        }
+      })
+    }, {threshold:.35});
+    sections.forEach(s=>io.observe(s));
+
+    // ====== تبديل النمط (فاتح/داكن)
+    const root = document.documentElement;
+    const themeBtns = [document.getElementById('themeBtn'), document.getElementById('themeBtn2')].filter(Boolean);
+    const saved = localStorage.getItem('theme');
+    if(saved) root.setAttribute('data-theme', saved);
+    themeBtns.forEach(btn=>btn.addEventListener('click', ()=>{
+      const cur = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', cur);
+      localStorage.setItem('theme', cur);
+    }));
+
+    // ====== تحديث سنة الحقوق
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ====== نموذج الاتصال عبر mailto
+    function sendMail(ev){
+      ev.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      const to = 'you@example.com'; // ← ضع بريدك هنا
+      const subject = encodeURIComponent('رسالة جديدة من البورتفوليو');
+      const body = encodeURIComponent(`الاسم: ${name}\nالبريد: ${email}\n\n${msg}`);
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
